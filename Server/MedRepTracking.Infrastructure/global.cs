@@ -1,0 +1,16 @@
+﻿global using MedRepTracking.Core.Abstractions;
+global using MedRepTracking.Core.Options;
+global using MedRepTracking.Entities.Models.Permissions;
+global using MedRepTracking.Entities.Models.Roles;
+global using MedRepTracking.Infrastructure.Data;
+global using MedRepTracking.Infrastructure.Data.Interceptors;
+global using MedRepTracking.Infrastructure.Data.Seed;
+global using MedRepTracking.Infrastructure.Repositories;
+global using MedRepTracking.Infrastructure.Services;
+global using MedRepTracking.Infrastructure.Services.Auth;
+global using MedRepTracking.Infrastructure.Services.Email;
+global using MedRepTracking.Infrastructure.Services.External;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;

@@ -1,0 +1,24 @@
+@baseUrl = http://localhost:7081
+@accessToken = paste-your-access-token-here
+
+### Get signed-in user's profile (includes profileImageUrl)
+GET {{baseUrl}}/api/profile
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Upload a profile image (multipart field name must be "file", max 5 MB)
+POST {{baseUrl}}/api/profile/image
+Authorization: Bearer {{accessToken}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="avatar.png"
+Content-Type: image/png
+
+< ./avatar.png
+--WebAppBoundary--
+
+### Remove the signed-in user's profile image
+DELETE {{baseUrl}}/api/profile/image
+Authorization: Bearer {{accessToken}}
+Accept: application/json

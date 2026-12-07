@@ -1,0 +1,51 @@
+# ============================================================
+# MedRepTracking — Frontend (.gitignore for CodeBase/Client)
+# React + Vite project
+# ============================================================
+
+# ======================
+# Logs & Debug
+# ======================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ======================
+# Dependencies & Build
+# ======================
+node_modules
+dist
+dist-ssr
+*.local
+
+# ======================
+# Editor directories and files
+# ======================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/keybindings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ======================
+# Environment files
+# ======================
+# .env* is ignored BUT .env.example and .env.production are deliberately kept
+.env
+.env.*
+!.env.example
+!.env.production
+
+# ======================
+# End of .gitignore
+# ============================================================

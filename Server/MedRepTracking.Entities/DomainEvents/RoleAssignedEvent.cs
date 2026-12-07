@@ -1,0 +1,6 @@
+namespace MedRepTracking.Entities.DomainEvents;
+
+public sealed record RoleAssignedEvent(Guid UserId, string RoleName) : IDomainEvent
+{
+    public DateTimeOffset OccurredAt { get; init; } = DateTimeOffset.UtcNow;
+}

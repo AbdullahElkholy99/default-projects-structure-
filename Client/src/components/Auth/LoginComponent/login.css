@@ -1,0 +1,487 @@
+/* ------------------------------------------------------------------
+   Bioverse login
+   The left panel keeps the fixed navy brand identity from the reference
+   design (in both themes); the form side uses the app's semantic theme
+   tokens. Every colour below comes from src/index.css — no literals.
+------------------------------------------------------------------- */
+
+.login-shell {
+  --login-panel: var(--color-brand-panel-val);
+  --login-panel-raised: var(--color-brand-panel-raised-val);
+  --login-panel-border: var(--color-brand-panel-border-val);
+  --login-panel-ink: var(--color-brand-panel-ink-val);
+  --login-panel-muted: var(--color-brand-panel-muted-val);
+  --login-amber: var(--color-accent-val);
+  --login-amber-ink: var(--color-on-accent-val);
+  --login-green: var(--map-pin-done);
+}
+
+/* ---------------------------- Left panel ---------------------------- */
+
+.login-panel {
+  min-width: 0;
+  flex-direction: column;
+  gap: 11px;
+  padding: 20px 20px 18px;
+  background: var(--login-panel);
+  color: var(--login-panel-ink);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--login-panel-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.login-brand-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--login-amber);
+  color: var(--login-amber-ink);
+}
+
+.login-headline {
+  margin: 2px 0 0;
+  color: var(--login-panel-ink);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.login-sub {
+  margin: 0;
+  color: var(--login-panel-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ------------------------------ Map -------------------------------- */
+
+.login-mapbox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--map-surface);
+}
+
+.login-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --- SVG colour classes (geometry stays in JSX) --------------------- */
+
+.login-map-surface {
+  fill: var(--map-surface);
+}
+
+.login-map-block {
+  fill: var(--map-block);
+}
+
+.login-map-park {
+  fill: var(--map-park);
+}
+
+.login-map-river {
+  stroke: var(--map-river);
+}
+
+.login-map-road {
+  stroke: var(--map-road);
+}
+
+.login-map-minor-road {
+  stroke: var(--map-minor-road);
+}
+
+.login-map-label {
+  fill: var(--map-label);
+}
+
+.login-map-label-ok {
+  fill: var(--map-label-ok);
+}
+
+.login-map-rep-a {
+  stroke: var(--map-rep-a);
+}
+
+.login-map-rep-b {
+  stroke: var(--map-rep-b);
+}
+
+.login-map-rep-dot {
+  stroke: var(--map-rep-dot);
+}
+
+.login-map-rep-dot-a {
+  fill: var(--map-rep-a);
+}
+
+.login-map-rep-dot-b {
+  fill: var(--map-rep-b);
+}
+
+.login-map-route-base {
+  stroke: var(--map-route);
+}
+
+.login-map-route-active {
+  stroke: var(--map-route-done);
+}
+
+.login-map-connector {
+  stroke: var(--map-connector);
+}
+
+.login-map-pulse {
+  fill: var(--map-pin-target);
+}
+
+.login-map-dot {
+  fill: var(--map-pin-target);
+  stroke: var(--map-pin-target-ring);
+}
+
+/* --- geofence: orange while approaching, green once inside ---------- */
+
+.login-geofence {
+  stroke: var(--map-geofence);
+  fill: var(--map-geofence-fill);
+}
+
+.login-geofence-label {
+  fill: var(--map-geofence);
+}
+
+.login-map[data-geofence="inside"] .login-geofence {
+  stroke: var(--map-geofence-ok);
+  fill: var(--map-geofence-ok-fill);
+}
+
+.login-map[data-geofence="inside"] .login-geofence-label {
+  fill: var(--map-label-ok);
+}
+
+/* --- stop pins: pending | target | done ----------------------------- */
+
+.login-stop circle {
+  fill: var(--map-pin-pending);
+  stroke: var(--map-pin-pending-ring);
+}
+
+.login-stop text {
+  fill: var(--map-pin-pending-ink);
+}
+
+.login-stop[data-state="target"] circle {
+  fill: var(--map-pin-target);
+  stroke: var(--map-pin-target-ring);
+}
+
+.login-stop[data-state="target"] text {
+  fill: var(--map-pin-target-ink);
+}
+
+.login-stop[data-state="done"] circle {
+  fill: var(--map-pin-done);
+  stroke: var(--map-pin-done-ring);
+}
+
+.login-stop[data-state="done"] text {
+  fill: var(--map-pin-done-ink);
+}
+
+/* ------------------------------ Badges ----------------------------- */
+
+.login-live {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--map-pill-badge-scrim);
+  color: var(--map-label-ok);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.login-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--map-pill-dot-ok);
+}
+
+.login-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--map-pill-scrim);
+  color: var(--map-pill-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.login-pill-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--map-pill-dot);
+  transition: background-color 0.3s ease;
+}
+
+.login-pill.ok .login-pill-dot {
+  background: var(--map-pill-dot-ok);
+}
+
+.login-pill.warn .login-pill-dot {
+  background: var(--map-pill-dot-warn);
+}
+
+/* ----------------------------- Steps ------------------------------- */
+
+.login-steps {
+  display: flex;
+  gap: 6px;
+}
+
+.login-step {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--login-panel-raised);
+  color: var(--login-panel-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.login-step:hover {
+  background: var(--color-brand-panel-hover-val);
+}
+
+.login-step:focus-visible {
+  outline: 2px solid var(--login-amber);
+  outline-offset: 2px;
+}
+
+.login-step b {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--login-panel-border);
+  color: var(--login-panel-ink);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.login-step.on {
+  background: var(--login-amber);
+  color: var(--login-amber-ink);
+}
+
+.login-step.on b {
+  background: var(--login-amber-ink);
+  color: var(--login-amber);
+}
+
+.login-step.dn b {
+  background: var(--login-green);
+}
+
+/* ------------------------------ KPI -------------------------------- */
+
+.login-kpi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--login-panel-raised);
+}
+
+.login-kpi-label {
+  color: var(--login-panel-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.login-kpi-value {
+  color: var(--login-panel-ink);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.login-kpi-compliance {
+  text-align: right;
+}
+
+.login-track {
+  width: 110px;
+  height: 6px;
+  margin-top: 6px;
+  margin-left: auto;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--login-panel-border);
+}
+
+.login-track-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--login-amber);
+  transition: width 0.9s ease;
+}
+
+/* --------------------------- Map motion ---------------------------- */
+
+@keyframes loginPulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.login-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loginPulse 2.2s ease-out infinite;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-geofence {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loginSpin 16s linear infinite;
+}
+
+/* ----------------------------- Form -------------------------------- */
+
+.login-field {
+  background-color: var(--color-card-val);
+}
+
+.dark .login-field {
+  background-color: var(--color-bg-val);
+}
+
+.login-submit {
+  background-color: var(--color-primary-val);
+}
+
+.login-submit:hover:not(:disabled) {
+  background-color: var(--color-primary-hover-val);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.login-link {
+  color: var(--color-primary-light-val);
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+.login-link:focus-visible {
+  outline: 2px solid var(--color-primary-light-val);
+  outline-offset: 2px;
+}
+
+.login-error {
+  color: var(--color-status-danger-val);
+}
+
+/* --------------------------- Reused motion ------------------------- */
+
+@keyframes shakeX {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.shake-anim {
+  animation: shakeX 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-pulse,
+  .login-geofence,
+  .shake-anim {
+    animation: none;
+  }
+
+  .login-step,
+  .login-pill-dot,
+  .login-track-bar {
+    transition: none;
+  }
+}

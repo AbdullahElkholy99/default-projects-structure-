@@ -1,0 +1,1104 @@
+@import "tailwindcss";
+@source "./**/*.{js,jsx,ts,tsx}";
+
+/* ==========================================================================
+   Bioverse — brand colour system
+   SINGLE SOURCE OF TRUTH for every colour in the application.
+   --------------------------------------------------------------------------
+   • Components never hardcode colours. They use the semantic utilities that
+     this file generates (bg-primary, text-text-muted, border-surface-border,
+     bg-status-done-bg, …) or `var(--token)` inside SVG / CSS / library config.
+   • Dark mode is applied by adding the `dark` class to <html> (or <body>).
+   • Derived shades are color-mix() of an existing token — never a new hex.
+   See COLORS.md for the token table and the usage rules.
+   ========================================================================== */
+
+@theme {
+  /* ---------- admin (teal) accent ----------
+     Scoped to the /admin area, which follows its own teal mockup palette. */
+  --color-admin-primary: #0f766e;
+  --color-admin-primary-hover: #115e59;
+  --color-admin-primary-soft: #ccfbf1;
+  --color-admin-primary-ink: #134e4a;
+  --color-admin-sidebar: #0b3b3a;
+  --color-admin-sidebar-ink: #a7d8d3;
+  --color-admin-page: #f5f8f8;
+  --color-admin-border: #e2e8e8;
+  --color-admin-ink: #0f172a;
+  --color-admin-muted: #64748b;
+  --color-admin-danger: #b91c1c;
+  --color-admin-danger-soft: #fee2e2;
+  --color-admin-switch-off: #cbd5d5;
+
+  /* ---------- brand roles ---------- */
+  --color-primary: var(--color-primary-val);
+  --color-primary-hover: var(--color-primary-hover-val);
+  --color-primary-light: var(--color-primary-light-val);
+  --color-primary-subtle: var(--color-primary-subtle-val);
+  --color-primary-ring: var(--color-primary-ring-val);
+
+  --color-secondary: var(--color-secondary-val);
+  --color-secondary-hover: var(--color-secondary-hover-val);
+  --color-secondary-light: var(--color-secondary-light-val);
+
+  --color-accent: var(--color-accent-val);
+  --color-accent-hover: var(--color-accent-hover-val);
+  --color-accent-light: var(--color-accent-light-val);
+  --color-accent-text: var(--color-accent-text-val);
+
+  /* ---------- surfaces ---------- */
+  --color-surface-bg: var(--color-bg-val);
+  --color-surface-card: var(--color-card-val);
+  --color-surface-muted: var(--color-muted-val);
+  --color-surface-border: var(--color-border-val);
+  --color-scrim: var(--color-scrim-val);
+
+  /* ---------- text ---------- */
+  --color-text-main: var(--color-text-main-val);
+  --color-text-muted: var(--color-text-muted-val);
+  --color-text-inverse: var(--color-text-inverse-val);
+
+  /* ---------- text sitting ON a brand colour ---------- */
+  --color-on-primary: var(--color-on-primary-val);
+  --color-on-secondary: var(--color-on-secondary-val);
+  --color-on-accent: var(--color-on-accent-val);
+  --color-on-danger: var(--color-on-danger-val);
+  --color-on-success: var(--color-on-success-val);
+
+  /* ---------- brand panel (login) — always navy ---------- */
+  --color-brand-panel: var(--color-brand-panel-val);
+  --color-brand-panel-raised: var(--color-brand-panel-raised-val);
+
+  /* Dashboard KPI card gradients */
+  --color-kpi-gradient-primary: linear-gradient(135deg, #115E59, #0F766E);
+  --color-kpi-gradient-dark: linear-gradient(135deg, #0B3B4A, #0F766E);
+  --color-brand-panel-hover: var(--color-brand-panel-hover-val);
+  --color-brand-panel-border: var(--color-brand-panel-border-val);
+  --color-brand-panel-ink: var(--color-brand-panel-ink-val);
+  --color-brand-panel-muted: var(--color-brand-panel-muted-val);
+
+  /* ---------- New Visit palette (teal, scoped under .nv-page) ---------- */
+  --color-brand: #0f6b63;
+  --color-brand-hover: #115e59;
+  --color-brand-soft: #effbf9;
+
+  --color-ink: #0d3b4a;
+  --color-muted: #4b6b72;
+
+  --color-page: #effbf9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0fdfa;
+  --color-line: #cde7e3;
+
+  --color-info: #0f766e;
+  --color-info-soft: #ccfbf1;
+  --color-info-line: #e2e8e8;
+
+  --color-ok: #16a34a;
+  --color-ok-soft: #ddf3ea;
+  --color-ok-line: #ddf3ea;
+
+  --color-danger: #dc2626;
+  --color-danger-soft: #fbe4e2;
+  --color-danger-line: #f8d7da;
+
+  /* ---------- grid & layout utilities ---------- */
+  --grid-cols-1: repeat(1, minmax(0, 1fr));
+  --grid-cols-2: repeat(2, minmax(0, 1fr));
+  --grid-cols-3: repeat(3, minmax(0, 1fr));
+  --grid-cols-4: repeat(4, minmax(0, 1fr));
+  --grid-cols-5: repeat(5, minmax(0, 1fr));
+  --grid-cols-6: repeat(6, minmax(0, 1fr));
+  --grid-cols-7: repeat(7, minmax(0, 1fr));
+  --grid-cols-8: repeat(8, minmax(0, 1fr));
+  --grid-cols-9: repeat(9, minmax(0, 1fr));
+  --grid-cols-10: repeat(10, minmax(0, 1fr));
+  --grid-cols-11: repeat(11, minmax(0, 1fr));
+  --grid-cols-12: repeat(12, minmax(0, 1fr));
+  --col-span-full: 1 / -1;
+
+
+/* ---------- status (legacy names kept) ---------- */
+  --color-status-success: var(--color-success-val);
+  --color-status-success-bg: var(--color-success-bg-val);
+  --color-status-warning: var(--color-warning-val);
+  --color-status-warning-bg: var(--color-warning-bg-val);
+  --color-status-danger: var(--color-danger-val);
+  --color-status-danger-bg: var(--color-danger-bg-val);
+  --color-status-info: var(--color-info-val);
+  --color-status-info-bg: var(--color-info-bg-val);
+
+  /* ---------- status pairs (background + foreground) ---------- */
+  --color-status-planned-bg: var(--color-planned-bg-val);
+  --color-status-planned-fg: var(--color-planned-fg-val);
+  --color-status-done-bg: var(--color-done-bg-val);
+  --color-status-done-fg: var(--color-done-fg-val);
+  --color-status-pending-bg: var(--color-pending-bg-val);
+  --color-status-pending-fg: var(--color-pending-fg-val);
+  --color-status-missed-bg: var(--color-missed-bg-val);
+  --color-status-missed-fg: var(--color-missed-fg-val);
+}
+
+@layer base {
+  :root {
+    /* ==================================================================
+       Palette primitives — every raw value is declared exactly once.
+       ================================================================== */
+    --dark: #0B3B4A;
+    --brand-navy: #033a64;
+    --brand-blue: #067ab4;
+    --brand-orange: #f18921;
+    --brand-red: #c93c35;
+    --brand-green: #1f9d6b;
+
+    --brand-white: #ffffff;
+    --brand-page: #f4f7fa;
+    --bg: #F0FDFA;
+    --brand-border: #dce5ec;
+    --brand-ink: #0f2a3f;
+    --brand-muted: #5b7083;
+
+    --orange-ink: #3d1e00; /* content placed ON orange */
+    --orange-text: #b35a00; /* orange used AS text on a light surface */
+
+    /* status pairs (spec values) */
+    --tone-planned-bg: #e6f0f7;
+    --tone-planned-fg: #033a64;
+    --tone-done-bg: #ddf3ea;
+    --tone-done-fg: #0d5c3d;
+    --tone-pending-bg: #fdebd3;
+    --tone-pending-fg: #7a3d00;
+    --tone-missed-bg: #fbe4e2;
+    --tone-missed-fg: #8f2420;
+
+    /* ==================================================================
+       LIGHT THEME ROLES
+       ================================================================== */
+    --color-primary-val: var(--brand-navy);
+    --color-primary-hover-val: color-mix(
+      in srgb,
+      var(--brand-navy) 88%,
+      transparent
+    );
+    --color-primary-light-val: var(--brand-blue);
+    --color-primary-subtle-val: color-mix(
+      in srgb,
+      var(--brand-blue) 9%,
+      var(--brand-white)
+    );
+    --color-primary-ring-val: color-mix(
+      in srgb,
+      var(--brand-blue) 25%,
+      transparent
+    );
+
+    --color-secondary-val: var(--brand-blue);
+    --color-secondary-hover-val: color-mix(
+      in srgb,
+      var(--brand-blue) 88%,
+      transparent
+    );
+    --color-secondary-light-val: color-mix(
+      in srgb,
+      var(--brand-blue) 12%,
+      var(--brand-white)
+    );
+
+    --color-accent-val: var(--brand-orange);
+    --color-accent-hover-val: color-mix(
+      in srgb,
+      var(--brand-orange) 88%,
+      transparent
+    );
+    --color-accent-light-val: color-mix(
+      in srgb,
+      var(--brand-orange) 14%,
+      var(--brand-white)
+    );
+    --color-accent-text-val: var(--orange-text);
+
+    /* Layout & backgrounds */
+    --color-bg-val: var(--brand-page);
+    --color-card-val: var(--brand-white);
+    --color-muted-val: color-mix(
+      in srgb,
+      var(--brand-navy) 5%,
+      var(--brand-white)
+    );
+    --color-border-val: var(--brand-border);
+    --color-scrim-val: color-mix(
+      in srgb,
+      var(--brand-navy) 60%,
+      transparent
+    );
+
+    --color-text-main-val: var(--brand-ink);
+    --color-text-muted-val: var(--brand-muted);
+    --color-text-inverse-val: var(--brand-white);
+
+    --color-on-primary-val: var(--brand-white);
+    --color-on-secondary-val: var(--brand-white);
+    --color-on-accent-val: var(--orange-ink);
+    --color-on-danger-val: var(--brand-white);
+    --color-on-success-val: var(--brand-white);
+
+    --color-brand-panel-val: var(--brand-navy);
+    --color-brand-panel-raised-val: color-mix(
+      in srgb,
+      var(--brand-navy) 82%,
+      var(--brand-white)
+    );
+    --color-brand-panel-hover-val: color-mix(
+      in srgb,
+      var(--brand-navy) 72%,
+      var(--brand-white)
+    );
+    --color-brand-panel-border-val: color-mix(
+      in srgb,
+      var(--brand-blue) 45%,
+      var(--brand-navy)
+    );
+    --color-brand-panel-ink-val: var(--brand-white);
+    --color-brand-panel-muted-val: color-mix(
+      in srgb,
+      var(--brand-white) 68%,
+      var(--brand-navy)
+    );
+
+    --color-success-val: var(--brand-green);
+    --color-success-bg-val: var(--tone-done-bg);
+    --color-warning-val: var(--orange-text);
+    --color-warning-bg-val: var(--tone-pending-bg);
+    --color-danger-val: var(--brand-red);
+    --color-danger-bg-val: var(--tone-missed-bg);
+    --color-info-val: var(--brand-blue);
+    --color-info-bg-val: var(--tone-planned-bg);
+
+    --color-planned-bg-val: var(--tone-planned-bg);
+    --color-planned-fg-val: var(--tone-planned-fg);
+    --color-done-bg-val: var(--tone-done-bg);
+    --color-done-fg-val: var(--tone-done-fg);
+    --color-pending-bg-val: var(--tone-pending-bg);
+    --color-pending-fg-val: var(--tone-pending-fg);
+    --color-missed-bg-val: var(--tone-missed-bg);
+    --color-missed-fg-val: var(--tone-missed-fg);
+
+/* ==========================================================================
+   LOGIN MAP — drawn on the navy brand panel in BOTH themes.
+   ================================================================== */
+    --map-surface: color-mix(in srgb, var(--brand-navy) 92%, var(--brand-blue));
+    --map-block: color-mix(in srgb, var(--brand-navy) 74%, var(--brand-blue));
+    --map-road: color-mix(in srgb, var(--brand-blue) 62%, var(--brand-white));
+    --map-minor-road: color-mix(
+      in srgb,
+      var(--brand-blue) 38%,
+      var(--brand-white)
+    );
+    --map-river: color-mix(in srgb, var(--brand-blue) 78%, var(--brand-white));
+    --map-park: color-mix(in srgb, var(--brand-green) 22%, transparent);
+
+    --map-route: color-mix(in srgb, var(--brand-blue) 40%, var(--brand-white));
+    --map-route-done: color-mix(
+      in srgb,
+      var(--brand-orange) 78%,
+      var(--brand-white)
+    );
+
+    --map-pin-pending: color-mix(
+      in srgb,
+      var(--brand-navy) 55%,
+      var(--brand-blue)
+    );
+    --map-pin-pending-ring: color-mix(
+      in srgb,
+      var(--brand-blue) 45%,
+      var(--brand-white)
+    );
+    --map-pin-pending-ink: var(--brand-white);
+    --map-pin-done: var(--brand-green);
+    --map-pin-done-ring: color-mix(
+      in srgb,
+      var(--brand-green) 50%,
+      var(--brand-white)
+    );
+    --map-pin-done-ink: var(--brand-white);
+    --map-pin-target: var(--brand-orange);
+    --map-pin-target-ring: var(--brand-white);
+    --map-pin-target-ink: var(--orange-ink);
+
+    --map-geofence: var(--brand-orange);
+    --map-geofence-fill: color-mix(
+      in srgb,
+      var(--brand-orange) 16%,
+      transparent
+    );
+    --map-geofence-ok: color-mix(
+      in srgb,
+      var(--brand-green) 55%,
+      var(--brand-white)
+    );
+    --map-geofence-ok-fill: color-mix(
+      in srgb,
+      var(--brand-green) 22%,
+      transparent
+    );
+
+    --map-label: color-mix(in srgb, var(--brand-white) 58%, var(--brand-navy));
+    --map-label-ok: color-mix(
+      in srgb,
+      var(--brand-green) 32%,
+      var(--brand-white)
+    );
+    --map-connector: color-mix(
+      in srgb,
+      var(--brand-white) 70%,
+      transparent
+    );
+    --map-rep-dot: var(--brand-white);
+    --map-rep-a: color-mix(in srgb, var(--brand-blue) 60%, var(--brand-white));
+    --map-rep-b: color-mix(
+      in srgb,
+      var(--brand-orange) 70%,
+      var(--brand-white)
+    );
+    --map-pill-scrim: color-mix(
+      in srgb,
+      var(--brand-navy) 92%,
+      transparent
+    );
+    --map-pill-badge-scrim: color-mix(
+      in srgb,
+      var(--brand-navy) 85%,
+      transparent
+    );
+    --map-pill-ink: var(--brand-white);
+    --map-pill-dot: color-mix(in srgb, var(--brand-blue) 60%, var(--brand-white));
+    --map-pill-dot-ok: color-mix(
+      in srgb,
+      var(--brand-green) 48%,
+      var(--brand-white)
+    );
+    --map-pill-dot-warn: var(--brand-orange);
+  }
+
+  /* ==================================================================
+     DARK THEME ROLES — add the `dark` class to <html> or <body>.
+     ================================================================== */
+  .dark {
+    --dark-page: #071a2b;
+    --dark-card: #0c2740;
+    --dark-border: #17344f;
+    --dark-text: #ffffff;
+    --dark-muted: #8fa6ba;
+    --dark-ink: #04223a;
+    --brand-blue-light: #5bb4e5;
+
+    --tone-planned-bg: #12385a;
+    --tone-planned-fg: #9fd0f0;
+    --tone-done-bg: #0f3d33;
+    --tone-done-fg: #7fe0b6;
+    --tone-pending-bg: #4a2c0c;
+    --tone-pending-fg: #f7c58a;
+    --tone-missed-bg: #4a1a18;
+    --tone-missed-fg: #f5a39e;
+
+    color-scheme: dark;
+
+    /* navy is too dark to read on a dark surface, so primary flips to the
+       light brand blue and `on-primary` becomes dark ink (AA in both roles) */
+    --color-primary-val: var(--brand-blue-light);
+    --color-primary-hover-val: color-mix(
+      in srgb,
+      var(--brand-blue-light) 88%,
+      transparent
+    );
+    --color-primary-light-val: color-mix(
+      in srgb,
+      var(--brand-blue-light) 76%,
+      var(--brand-white)
+    );
+    --color-primary-subtle-val: color-mix(
+      in srgb,
+      var(--brand-blue) 22%,
+      transparent
+    );
+    --color-primary-ring-val: color-mix(
+      in srgb,
+      var(--brand-blue-light) 35%,
+      transparent
+    );
+
+    --color-secondary-val: var(--brand-blue-light);
+    --color-secondary-hover-val: color-mix(
+      in srgb,
+      var(--brand-blue-light) 88%,
+      transparent
+    );
+    --color-secondary-light-val: color-mix(
+      in srgb,
+      var(--brand-blue) 18%,
+      transparent
+    );
+
+    --color-accent-val: var(--brand-orange);
+    --color-accent-hover-val: color-mix(
+      in srgb,
+      var(--brand-orange) 88%,
+      transparent
+    );
+    --color-accent-light-val: color-mix(
+      in srgb,
+      var(--brand-orange) 18%,
+      transparent
+    );
+    --color-accent-text-val: var(--brand-orange);
+
+    --color-bg-val: var(--dark-page);
+    --color-card-val: var(--dark-card);
+    --color-muted-val: color-mix(
+      in srgb,
+      var(--brand-blue) 10%,
+      transparent
+    );
+    --color-border-val: var(--dark-border);
+    --color-scrim-val: color-mix(
+      in srgb,
+      var(--brand-navy) 72%,
+      transparent
+    );
+
+    --color-text-main-val: var(--dark-text);
+    --color-text-muted-val: var(--dark-muted);
+    --color-text-inverse-val: var(--brand-white);
+
+    --color-on-primary-val: var(--dark-ink);
+    --color-on-secondary-val: var(--dark-ink);
+    --color-on-accent-val: var(--orange-ink);
+    --color-on-danger-val: var(--brand-white);
+    --color-on-success-val: var(--brand-white);
+
+    /* brand panel tokens are intentionally NOT overridden: the login panel
+       keeps its navy identity in both themes */
+
+    --color-success-val: color-mix(
+      in srgb,
+      var(--brand-green) 70%,
+      var(--brand-white)
+    );
+    --color-success-bg-val: var(--tone-done-bg);
+    --color-warning-val: var(--tone-pending-fg);
+    --color-warning-bg-val: var(--tone-pending-bg);
+    --color-danger-val: color-mix(
+      in srgb,
+      var(--brand-red) 66%,
+      var(--brand-white)
+    );
+    --color-danger-bg-val: var(--tone-missed-bg);
+    --color-info-val: var(--brand-blue-light);
+    --color-info-bg-val: var(--tone-planned-bg);
+
+    --color-planned-bg-val: var(--tone-planned-bg);
+    --color-planned-fg-val: var(--tone-planned-fg);
+    --color-done-bg-val: var(--tone-done-bg);
+    --color-done-fg-val: var(--tone-done-fg);
+    --color-pending-bg-val: var(--tone-pending-bg);
+    --color-pending-fg-val: var(--tone-pending-fg);
+    --color-missed-bg-val: var(--tone-missed-bg);
+    --color-missed-fg-val: var(--tone-missed-fg);
+  }
+}
+
+// Dashboard KPI card gradients
+--color-kpi-gradient-primary: linear-gradient(135deg, #115E59, #0F766E);
+--color-kpi-gradient-dark: linear-gradient(135deg, #0B3B4A, #0F766E);
+
+/* ============================= */
+ /* Smooth Scroll / base surface  */
+/* ============================= */
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  background-color: var(--color-bg-val);
+}
+
+body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-bg-val);
+  color: var(--color-text-main-val);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-muted-val);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-val);
+  border-radius: 999px;
+  border: 2px solid var(--color-muted-val);
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted-val);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent; /* colors:allow — transparency has no brand value */
+}
+
+/* ============================= */
+/* Print / PDF layout            */
+/* ============================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: var(--brand-white) !important;
+  }
+
+  /* Keep cards/tables/rows from splitting across pages. */
+  .print-avoid-break,
+  .print-avoid-break tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Repeat table headers on every printed page. */
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  /* Charts and their wrappers must stay whole. */
+  .recharts-responsive-container,
+  .recharts-wrapper,
+  .print-avoid-break-chart {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Reports render their desktop tables when printing, regardless of the
+     on-screen breakpoint (the mobile cards would otherwise capture print). */
+  .report-desktop-table {
+    display: block !important;
+  }
+
+  .report-mobile-cards {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Shared UI primitives — Bioverse application shell
+   --------------------------------------------------------------------------
+   One visual language for every list page: page header, filter panel, data
+   table, pagination, buttons, badges and tabs. These classes are deliberately
+   token-driven so they follow the light/dark themes and the Bioverse brand
+   without per-page overrides. Feature pages should reuse them instead of
+   redefining the same layout with one-off utility combinations.
+   ========================================================================== */
+
+:root {
+  --ui-content-max: 1600px;
+  --ui-section-gap: 20px;
+  --ui-card-padding: 20px;
+  --ui-field-gap: 16px;
+  --ui-control-height: 40px;
+  --ui-radius: 12px;
+  --ui-radius-control: 8px;
+  --ui-table-cell-x: 16px;
+  --ui-table-cell-y: 12px;
+  --ui-table-min-width: 960px;
+  --ui-title-size: 24px;
+  --ui-label-size: 12px;
+  --ui-body-size: 14px;
+  --ui-motion: 150ms ease;
+}
+
+@layer components {
+  /* ---------- page shell ---------- */
+  .ui-page {
+    width: 100%;
+    max-width: var(--ui-content-max);
+    margin-inline: auto;
+  }
+
+  .ui-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: var(--ui-section-gap);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-surface-border);
+  }
+
+  .ui-page-title {
+    margin: 0;
+    font-size: var(--ui-title-size);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--color-text-main);
+  }
+
+  .ui-page-description {
+    margin: 6px 0 0;
+    font-size: var(--ui-body-size);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  .ui-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ---------- surfaces ---------- */
+  .ui-panel {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--ui-radius);
+    overflow: hidden;
+  }
+
+  .ui-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px var(--ui-card-padding);
+    border-bottom: 1px solid var(--color-surface-border);
+  }
+
+  .ui-panel-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text-main);
+  }
+
+  .ui-panel-body {
+    padding: var(--ui-card-padding);
+  }
+
+  .ui-panel-foot {
+    border-top: 1px solid var(--color-surface-border);
+  }
+
+  /* ---------- filters & form controls ---------- */
+  .ui-filters {
+    margin-bottom: var(--ui-section-gap);
+    padding: var(--ui-card-padding);
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--ui-radius);
+  }
+
+  .ui-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--ui-field-gap);
+    align-items: end;
+  }
+
+  .ui-field {
+    min-width: 0;
+  }
+
+  .ui-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--ui-label-size);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-text-muted);
+  }
+
+  .ui-control {
+    width: 100%;
+    height: var(--ui-control-height);
+    padding: 0 12px;
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--ui-radius-control);
+    background: var(--color-surface-card);
+    color: var(--color-text-main);
+    font: inherit;
+    font-size: var(--ui-body-size);
+    line-height: 1.4;
+    outline: none;
+    transition: border-color var(--ui-motion), box-shadow var(--ui-motion);
+  }
+
+  .ui-control::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  .ui-control:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-surface-border));
+  }
+
+  .ui-control:focus-visible {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-ring);
+  }
+
+  .ui-search {
+    position: relative;
+  }
+
+  .ui-search .ui-control {
+    padding-left: 36px;
+  }
+
+  .ui-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .ui-filters-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: var(--ui-field-gap);
+  }
+
+  /* ---------- buttons ---------- */
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--ui-control-height);
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-control);
+    background: var(--color-surface-card);
+    color: var(--color-text-main);
+    font: inherit;
+    font-size: var(--ui-body-size);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--ui-motion), border-color var(--ui-motion), color var(--ui-motion);
+  }
+
+  .ui-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ui-btn--primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .ui-btn--primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+
+  .ui-btn--secondary {
+    border-color: var(--color-surface-border);
+    background: var(--color-surface-card);
+    color: var(--color-text-main);
+  }
+
+  .ui-btn--secondary:hover:not(:disabled) {
+    background: var(--color-surface-muted);
+  }
+
+  .ui-btn--sm {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  /* ---------- data tables ---------- */
+  .ui-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ui-table {
+    width: 100%;
+    min-width: var(--ui-table-min-width);
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--ui-body-size);
+  }
+
+  .ui-table thead th {
+    padding: var(--ui-table-cell-y) var(--ui-table-cell-x);
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: var(--ui-label-size);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-surface-border);
+  }
+
+  .ui-table tbody td {
+    padding: var(--ui-table-cell-y) var(--ui-table-cell-x);
+    color: var(--color-text-main);
+    vertical-align: middle;
+    line-height: 1.45;
+    border-bottom: 1px solid var(--color-surface-border);
+  }
+
+  .ui-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ui-table tbody tr {
+    transition: background var(--ui-motion);
+  }
+
+  .ui-table tbody tr.clickable {
+    cursor: pointer;
+  }
+
+  .ui-table tbody tr.clickable:hover,
+  .ui-table tbody tr.clickable:focus-visible {
+    background: var(--color-surface-muted);
+  }
+
+  .ui-table tbody tr.clickable:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  .ui-table .cell-muted,
+  .ui-table .cell-sub {
+    color: var(--color-text-muted);
+  }
+
+  .ui-table .cell-sub {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .ui-table .cell-nowrap {
+    white-space: nowrap;
+  }
+
+  .ui-empty {
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--ui-body-size);
+  }
+
+  /* ---------- pagination ---------- */
+  .ui-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px var(--ui-card-padding);
+    background: var(--color-surface-card);
+    border-top: 1px solid var(--color-surface-border);
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+
+  .ui-pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ui-pager-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--ui-radius-control);
+    background: var(--color-surface-card);
+    color: var(--color-text-main);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--ui-motion), border-color var(--ui-motion), color var(--ui-motion);
+  }
+
+  .ui-pager-btn:hover:not(:disabled) {
+    background: var(--color-surface-muted);
+  }
+
+  .ui-pager-btn[aria-current="page"] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .ui-pager-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ---------- status badges ---------- */
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .ui-badge--neutral {
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+  }
+
+  .ui-badge--success {
+    background: var(--color-status-done-bg);
+    color: var(--color-status-done-fg);
+  }
+
+  .ui-badge--warning {
+    background: var(--color-status-pending-bg);
+    color: var(--color-status-pending-fg);
+  }
+
+  .ui-badge--danger {
+    background: var(--color-status-missed-bg);
+    color: var(--color-status-missed-fg);
+  }
+
+  .ui-badge--info {
+    background: var(--color-status-planned-bg);
+    color: var(--color-status-planned-fg);
+  }
+
+  /* ---------- tabs ---------- */
+  .ui-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px;
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--ui-radius);
+  }
+
+  .ui-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--ui-radius-control);
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--ui-body-size);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--ui-motion), color var(--ui-motion);
+  }
+
+  .ui-tab:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-primary);
+  }
+
+  .ui-tab[aria-selected="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .ui-tab-count {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ui-tab[aria-selected="true"] .ui-tab-count {
+    background: color-mix(in srgb, var(--color-on-primary) 22%, transparent);
+    color: var(--color-on-primary);
+  }
+
+  .ui-alert {
+    margin-bottom: var(--ui-section-gap);
+    padding: 12px 16px;
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--ui-radius-control);
+    background: var(--color-status-danger-bg);
+    color: var(--color-status-danger);
+    font-size: var(--ui-body-size);
+  }
+
+  @media (max-width: 640px) {
+    .ui-page-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+    }
+
+    .ui-filters-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ui-pagination {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+}
+
+/* Responsive token overrides stay unlayered so they follow the base :root. */
+@media (max-width: 640px) {
+  :root {
+    --ui-card-padding: 16px;
+    --ui-table-cell-x: 12px;
+    --ui-title-size: 20px;
+  }
+}
+
+

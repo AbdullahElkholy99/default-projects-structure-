@@ -1,0 +1,16 @@
+.bv-loader { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:100vh; min-height:100dvh; width:100%; }
+.bv-logo { width:84px; height:auto; overflow:visible; }
+.bv-strands, .bv-rungs line { transform-box:fill-box; transform-origin:center; }
+.bv-strands { animation:bv-sway 1.6s ease-in-out infinite; }
+.bv-rungs line { animation:bv-rung 1.6s ease-in-out infinite; }
+.bv-rungs line:nth-child(2) { animation-delay:.2s; }
+.bv-rungs line:nth-child(3) { animation-delay:.4s; }
+.bv-text { margin:0; font-size:16px; font-weight:500; color:#0d3b6e; letter-spacing:.02em; }
+.bv-count { margin:0; font-size:28px; font-weight:500; color:#1f6fb5; font-variant-numeric:tabular-nums; min-width:4ch; text-align:center; }
+
+@keyframes bv-sway { 0%,100% { transform:scaleX(1); } 50% { transform:scaleX(.82); } }
+@keyframes bv-rung { 0%,100% { transform:scaleX(1); opacity:1; } 50% { transform:scaleX(.2); opacity:.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-strands, .bv-rungs line { animation:none; }
+}

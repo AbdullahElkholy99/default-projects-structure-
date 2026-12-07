@@ -1,0 +1,6 @@
+namespace MedRepTracking.Core.Options;
+
+public sealed class CorsOptions
+{
+    public string[] AllowedOrigins { get; set; } = Array.Empty<string>();
+}

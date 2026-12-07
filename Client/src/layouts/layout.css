@@ -1,0 +1,138 @@
+/* Application shell — Bioverse tokens only.
+   The shell owns the viewport-height background and the base content inset;
+   pages must not re-add min-h-screen or another horizontal page padding. */
+
+.mr-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg-val);
+  color: var(--color-text-main);
+}
+.mr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mr-content { flex: 1; min-width: 0; padding: 24px; }
+
+.mr-sidebar {
+  position: sticky; top: 0; align-self: flex-start; height: 100vh;
+  width: 260px; flex: 0 0 260px; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, var(--dark) 0%, var(--color-admin-primary) 100%);
+  color: var(--brand-white); overflow: hidden;
+  transition: width .2s, flex-basis .2s;
+}
+.mr-sidebar.is-collapsed { width: 72px; flex-basis: 72px; }
+
+.mr-brand { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 80px; flex-shrink: 0; }
+.mr-logo {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--brand-white); color: var(--color-admin-primary);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.mr-brand-name { font-size: 18px; font-weight: 700; white-space: nowrap; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mr-collapse-btn {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  border: 1px solid color-mix(in srgb, var(--brand-white) 35%, transparent);
+  border-radius: 10px; background: transparent; color: var(--brand-white); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.mr-collapse-btn:hover { background: color-mix(in srgb, var(--brand-white) 12%, transparent); }
+.is-collapsed .mr-brand { flex-direction: column; height: auto; padding: 16px 0; }
+.is-collapsed .mr-collapse-btn { width: 40px; height: 40px; }
+
+.mr-nav { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 0 24px; display: flex; flex-direction: column; }
+.mr-section {
+  margin: 12px 28px 2px; font-size: 11px; font-weight: 500; letter-spacing: .08em;
+  text-transform: uppercase; color: rgba(255, 255, 255, .55);
+}
+.is-collapsed .mr-section { display: none; }
+
+.mr-item {
+  display: flex; align-items: center; gap: 12px; flex: 0 0 auto;
+  width: calc(100% - 24px); height: 40px; min-height: 40px;
+  margin-inline: 12px; padding: 0 12px 0 16px;
+  border: 0; border-radius: 8px; background: transparent; color: #fff;
+  font: inherit; font-size: 14px; font-weight: 500; text-decoration: none;
+  cursor: pointer; text-align: start;
+  transition: background 150ms ease;
+}
+.mr-item:hover { background: rgba(255, 255, 255, .08); }
+.mr-item.active { background: rgba(255, 255, 255, .14); color: #fff; }
+.mr-item > svg { flex: 0 0 20px; width: 20px; height: 20px; }
+.mr-item-label { flex: 1; min-width: 0; white-space: nowrap; }
+.is-collapsed .mr-item { justify-content: center; padding-inline: 0; }
+.is-collapsed .mr-item-label, .is-collapsed .mr-chev { display: none; }
+
+.mr-chev {
+  display: inline-flex; align-items: center; margin-inline-start: auto; margin-inline-end: 4px;
+  color: rgba(255, 255, 255, .8); transition: transform 200ms ease;
+}
+.mr-chev.is-open { transform: rotate(180deg); }
+
+.mr-sidebar-footer {
+  flex-shrink: 0; margin-top: auto; padding: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--brand-white) 12%, transparent);
+}
+.mr-signout { color: color-mix(in srgb, var(--brand-white) 92%, transparent); }
+.mr-signout:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-status-danger) 20%, transparent);
+  color: var(--color-status-danger-bg);
+}
+.mr-signout:focus-visible { outline: 2px solid var(--color-admin-primary-soft); outline-offset: 2px; }
+.mr-signout:disabled { opacity: .6; cursor: default; }
+
+.mr-sub {
+  position: relative; display: flex; flex-direction: column;
+  animation: mr-sub-open 200ms ease-out both;
+}
+@keyframes mr-sub-open {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.is-collapsed .mr-sub { display: none; }
+.mr-sub-connector {
+  position: absolute; top: 0; left: 0; pointer-events: none; z-index: 2;
+  color: rgba(255, 255, 255, .6);
+}
+.is-collapsed .mr-sub-connector { display: none; }
+.mr-subitem {
+  display: flex; align-items: center; flex: 0 0 auto;
+  width: calc(100% - 24px); height: 40px; min-height: 40px;
+  margin-inline: 12px; padding: 0 12px 0 48px;
+  border-radius: 8px; color: rgba(255, 255, 255, .85);
+  text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap;
+  transition: background 150ms ease;
+}
+.mr-subitem:hover { background: rgba(255, 255, 255, .08); }
+.mr-subitem.active { background: rgba(255, 255, 255, .14); color: #fff; font-weight: 500; }
+
+.mr-navbar {
+  position: sticky; top: 0; z-index: 20; height: 64px; background: var(--brand-white);
+  border-bottom: 1px solid var(--color-surface-border);
+  padding: 0 24px; display: flex; align-items: center;
+  justify-content: space-between; gap: 16px;
+}
+.mr-title { margin: 0; font-size: 24px; font-weight: 700; color: var(--color-text-main); }
+.mr-nav-right { display: flex; align-items: center; gap: 16px; }
+.mr-welcome { text-align: end; line-height: 1.25; }
+.mr-welcome strong { display: block; font-size: 15px; color: var(--color-admin-primary); }
+.mr-welcome small { font-size: 12px; color: var(--color-text-muted); }
+.mr-icon-btn {
+  width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent;
+  color: var(--color-text-main); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.mr-icon-btn:hover { background: var(--color-surface-bg); }
+.mr-avatar {
+  position: relative; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-admin-primary); color: var(--brand-white);
+  font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;
+}
+.mr-avatar::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 11px; height: 11px;
+  border-radius: 50%; background: var(--color-status-success); border: 2px solid var(--brand-white);
+}
+
+@media (max-width: 640px) {
+  .mr-welcome { display: none; }
+  .mr-navbar { padding: 0 16px; gap: 8px; }
+  .mr-title { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; }
+  .mr-nav-right { gap: 8px; flex-shrink: 0; }
+}

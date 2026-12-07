@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Presentation layer: composition root -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.6">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+  </ItemGroup>
+
+  <!-- Emit a docs XML so Swashbuckle can turn /// comments into swagger annotations. -->
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <UserSecretsId>15f7d63e-4bb8-4430-b4b5-93684f7fdd61</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MedRepTracking.Core\MedRepTracking.Core.csproj" />
+    <ProjectReference Include="..\MedRepTracking.Entities\MedRepTracking.Entities.csproj" />
+    <ProjectReference Include="..\MedRepTracking.Infrastructure\MedRepTracking.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <!-- Local development config is git-ignored and must never be published. -->
+  <ItemGroup>
+    <Content Remove="appsettings.Development.json" />
+    <None Remove="appsettings.Development.json" />
+  </ItemGroup>
+
+</Project>
