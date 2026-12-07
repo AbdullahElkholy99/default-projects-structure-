@@ -1,0 +1,375 @@
+{
+  "role": "SuperAdmin",
+  "steps": [
+    {
+      "shot": "after-login"
+    },
+    {
+      "name": "login",
+      "ok": true,
+      "url": "http://localhost:5173/dashboard"
+    },
+    {
+      "shot": "visits-initial"
+    },
+    {
+      "name": "goto-visits",
+      "ok": true,
+      "url": "http://localhost:5173/visits",
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/3/2026\t\n—\n—\n\t—\t\n—\n—\n\tCampaign\tIndividual\tPM\tBase\t0 prod / 0 gift\t\n11/2/2026\t\n—\n—\n\t—\t\n—\n—\n\tConference\tDouble\tPM\tOut of Range\t1 prod / 1 gift\t\n11/1/2026\t\n—\n—\n\t—\t\n—\n—\n\tRegular Visit\tIndividual\tAM\tValid\t1 prod / 2 gift\t\nShowing 3 of 3 visits"
+    },
+    {
+      "shot": "visits-search-legacy"
+    },
+    {
+      "name": "search",
+      "ok": true,
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/2/2026\t\n—\n—\n\t—\t\n—\n—\n\tConference\tDouble\tPM\tOut of Range\t1 prod / 1 gift\t\n11/1/2026\t\n—\n—\n\t—\t\n—\n—\n\tRegular Visit\tIndividual\tAM\tValid\t1 prod / 2 gift\t\nShowing 2 of 2 visits"
+    },
+    {
+      "shot": "visits-cleared"
+    },
+    {
+      "name": "clear-after-search",
+      "ok": true,
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/3/2026\t\n—\n—\n\t—\t\n—\n—\n\tCampaign\tIndividual\tPM\tBase\t0 prod / 0 gift\t\n11/2/2026\t\n—\n—\n\t—\t\n—\n—\n\tConference\tDouble\tPM\tOut of Range\t1 prod / 1 gift\t\n11/1/2026\t\n—\n—\n\t—\t\n—\n—\n\tRegular Visit\tIndividual\tAM\tValid\t1 prod / 2 gift\t\nShowing 3 of 3 visits"
+    },
+    {
+      "shot": "visits-filter-visittype-conference"
+    },
+    {
+      "name": "filter-visit-type",
+      "ok": true,
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/2/2026\t\n—\n—\n\t—\t\n—\n—\n\tConference\tDouble\tPM\tOut of Range\t1 prod / 1 gift\t\nShowing 1 of 1 visits"
+    },
+    {
+      "name": "clear-after-visittype",
+      "ok": true
+    },
+    {
+      "shot": "visits-filter-calltype-double"
+    },
+    {
+      "name": "filter-call-type",
+      "ok": true,
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/2/2026\t\n—\n—\n\t—\t\n—\n—\n\tConference\tDouble\tPM\tOut of Range\t1 prod / 1 gift\t\nShowing 1 of 1 visits"
+    },
+    {
+      "name": "clear-after-calltype",
+      "ok": true
+    },
+    {
+      "shot": "visits-filter-location-valid"
+    },
+    {
+      "name": "filter-location-status",
+      "ok": true,
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/1/2026\t\n—\n—\n\t—\t\n—\n—\n\tRegular Visit\tIndividual\tAM\tValid\t1 prod / 2 gift\t\nShowing 1 of 1 visits"
+    },
+    {
+      "name": "clear-after-location",
+      "ok": true
+    },
+    {
+      "shot": "visits-filter-daterange"
+    },
+    {
+      "name": "filter-date-range",
+      "ok": true,
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/3/2026\t\n—\n—\n\t—\t\n—\n—\n\tCampaign\tIndividual\tPM\tBase\t0 prod / 0 gift\t\n11/2/2026\t\n—\n—\n\t—\t\n—\n—\n\tConference\tDouble\tPM\tOut of Range\t1 prod / 1 gift\t\nShowing 2 of 2 visits"
+    },
+    {
+      "shot": "visits-after-clear-final"
+    },
+    {
+      "name": "clear-final",
+      "ok": true,
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nVisits\nWelcome, admin\nSigned in at 17:12\nA\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nVisit Date\tContact\tAccount\tMedRep\tVisit Type\tCall Type\tDay Period\tLocation Status\tProducts/Gifts\tActions\n11/3/2026\t\n—\n—\n\t—\t\n—\n—\n\tCampaign\tIndividual\tPM\tBase\t0 prod / 0 gift\t\n11/2/2026\t\n—\n—\n\t—\t\n—\n—\n\tConference\tDouble\tPM\tOut of Range\t1 prod / 1 gift\t\n11/1/2026\t\n—\n—\n\t—\t\n—\n—\n\tRegular Visit\tIndividual\tAM\tValid\t1 prod / 2 gift\t\nShowing 3 of 3 visits"
+    },
+    {
+      "shot": "visit-details-001"
+    },
+    {
+      "name": "open-visit-details",
+      "ok": true,
+      "url": "http://localhost:5173/visits/aaaaaaaa-0000-0000-0000-000000000003",
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nAaaaaaaa 0000 0000 0000 000000000003\nWelcome, admin\nSigned in at 17:12\nA\nSomething went wrong\n\nThis page could not be loaded. Please try again.\n\nRetry"
+    },
+    {
+      "name": "back-to-visits",
+      "ok": false,
+      "err": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Back to Visits' })\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Back to Visits' })\u001b[22m\n"
+    },
+    {
+      "shot": "visit-details-unknown"
+    },
+    {
+      "name": "unknown-visit-id",
+      "ok": true,
+      "url": "http://localhost:5173/visits/aaaaaaaa-0000-0000-0000-999999999999",
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nAaaaaaaa 0000 0000 0000 999999999999\nWelcome, admin\nSigned in at 17:13\nA\nVisit not found\nRetry\nBack to Visits"
+    },
+    {
+      "shot": "new-visit-auth"
+    },
+    {
+      "name": "new-visit-page",
+      "ok": true,
+      "url": "http://localhost:5173/new-visit",
+      "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nVisits\nAdministration\nNew visit\nWelcome, admin\nSigned in at 17:13\nA\nAdd new visit\n\nRecord a visit to a doctor or account\n\nVisit type\nSelect visit type\nVisit date\nContact information\nSelect doctor…\nCall Type\nIndividual\nDouble\nDouble name\n(MedRep, pick one)\nSelect med rep\nIsolation MedRepB\nMedRep\nLocation check\nSelect a doctor to verify your location\nYour current position is compared with the doctor's saved clinic location before a visit can be added.\nNo coordinates yet\nRefresh location\nDetailed Products\nProducts\tSample(s)\n\nAtomorelax 100ml Syp\n\t\n−\n0\n+\nGifts\nGift\tCount\n\nLegacy Mug\n\t\n−\n0\n+\n\n\nLegacy Notebook\n\t\n−\n0\n+\n\n\nLegacy Pen\n\t\n−\n0\n+\nAM/PM\nAM\nPM\nNext Call Time\nNext call date\nNext call time\nComment\n0/500\n\nSelect a doctor to continue.\n\nSave visit"
+    }
+  ],
+  "consoleErrors": [
+    "%o\n\n%s\n\n%s\n TypeError: Cannot read properties of null (reading 'toFixed')\n    at VisitDetailsCard (http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/pages/Visits/components/VisitDetailsCard.jsx?t=1795011690973:354:54)\n    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:20259:20)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:5918:24)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:7763:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:8843:20)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:1133:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:13598:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:13461:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:13445:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=3cb3414d:12861:37) The above error occurred in the <VisitDetailsCard> component. React will try to recreate this component tree from scratch using the error boundary you provided, RouteBoundary.",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "pageErrors": [],
+  "api": [
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "POST",
+      "s": 200,
+      "u": "https://localhost:7081/api/auth/login",
+      "postData": "[REDACTED]",
+      "body": "[REDACTED_AUTH_BODY]"
+    },
+    {
+      "m": "GET",
+      "s": 304,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 304,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 304,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "POST",
+      "s": 200,
+      "u": "https://localhost:7081/api/auth/refresh",
+      "postData": "[REDACTED]",
+      "body": "[REDACTED_AUTH_BODY]"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":3,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?search=Legacy&sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":2,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":3,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?visitType=2&sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":1,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":3,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?callType=2&sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":1,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":3,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?locationStatus=1&sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":1,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":3,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?dateFrom=2026-11-02&dateTo=2026-11-03&sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":2,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?dateFrom=2026-11-02&sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":2,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "postData": null,
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044400,\"longitude\":31.235700,\"locationAccuracyMeters\":10,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":1,\"locationStatusLabel\":\"Valid\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"giftName\":\"Legacy Notebook\",\"count\":1},{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"giftName\":\"Legacy Pen\",\"count\":3}]}],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":3,\"totalPages\":1,\"hasNextPage\":false}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits/aaaaaaaa-0000-0000-0000-000000000003",
+      "postData": null,
+      "body": "{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "POST",
+      "s": 200,
+      "u": "https://localhost:7081/api/auth/refresh",
+      "postData": "[REDACTED]",
+      "body": "[REDACTED_AUTH_BODY]"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 404,
+      "u": "https://localhost:7081/api/visits/aaaaaaaa-0000-0000-0000-999999999999",
+      "postData": null,
+      "body": "{\"type\":\"https://httpstatuses.com/404\",\"title\":\"VisitNotFound\",\"status\":404,\"detail\":\"Visit was not found\"}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "POST",
+      "s": 200,
+      "u": "https://localhost:7081/api/auth/refresh",
+      "postData": "[REDACTED]",
+      "body": "[REDACTED_AUTH_BODY]"
+    },
+    {
+      "m": "GET",
+      "s": 304,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+      "postData": null,
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits/contacts?scope=current",
+      "postData": null,
+      "body": "{\"items\":[],\"total\":0,\"page\":1,\"pageSize\":20,\"counts\":{\"currentCount\":0,\"allCount\":0,\"unassignedCount\":0}}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits/form-data",
+      "postData": null,
+      "body": "{\"medReps\":[{\"id\":\"fcbafd51-cfd6-44f2-aa03-08df454a9a7c\",\"name\":\"Isolation MedRepB\"},{\"id\":\"4d478399-1ae7-4fae-91ee-08df418f08d6\",\"name\":\"MedRep\"}],\"products\":[{\"id\":\"66666666-6666-6666-6666-666666666666\",\"name\":\"Atomorelax 100ml Syp\"}],\"gifts\":[{\"id\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"name\":\"Legacy Mug\"},{\"id\":\"bbbbbbbb-0000-0000-0000-000000000002\",\"name\":\"Legacy Notebook\"},{\"id\":\"bbbbbbbb-0000-0000-0000-000000000001\",\"name\":\"Legacy Pen\"}],\"settings\":{\"maxDistanceMeters\":300,\"maxBackdateDays\":30}}"
+    }
+  ]
+}

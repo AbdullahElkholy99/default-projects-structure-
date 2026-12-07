@@ -1,0 +1,68 @@
+{
+  "consoleErrors": [],
+  "pageErrors": [],
+  "api": [
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+      "body": "/**\r\n * In-memory access token + persisted refresh token.\r\n *\r\n * The access token deliberately lives only in memory (it is short-lived and is\r\n * re-issued on page load). The refresh token is persisted so a browser reload\r\n * can restore the session: localStorage when the user asked to be remembered,\r\n * sessionStorage otherwise.\r\n */\r\nconst REFRESH_TOKEN_KEY = \"mrt.refreshToken\";\r\nconst REMEMBER_KEY = \"mrt.rememberMe\";\r\n\r\nlet accessToken = null;\r\n\r\nexport const getAccessToken = () => accessToken;\r\n\r\nexport const setAccessToken = (token) => {\r\n  accessToken = token || null;\r\n};\r\n\r\nexport function getRefreshToken() {\r\n  return (\r\n    localStorage.getItem(REFRESH_TOKEN_KEY) ??\r\n    sessionStorage.getItem(REFRESH_TOKEN_KEY)\r\n  );\r\n}\r\n\r\nexport function saveRefreshToken(refreshToken, remember = false) {\r\n  clearRefreshToken();\r\n\r\n  if (!refreshToken) return;\r\n\r\n  if (remember) {\r\n    localStorage.setItem(REMEMBER_KEY, \"true\");\r\n    localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);\r\n  } else {\r\n    localStorage.removeItem(REMEMBER_KEY);\r\n    sessionStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);\r\n  }\r\n}\r\n\r\nexport function clearRefreshToken() {\r\n  localStorage.removeItem(REFRESH_TOKEN_KEY);\r\n  sessionStorage.removeItem(REFRESH_TOKEN_KEY);\r\n}\r\n\r\n/** Clears every trace of the session (used on logout / failed refresh). */\r\nexport function clearAuthSession() {\r\n  setAccessToken(null);\r\n  clearRefreshToken();\r\n  localStorage.removeItem(REMEMBER_KEY);\r\n}\r\n\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImF1dGhTdG9yYWdlLmpzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBJbi1tZW1vcnkgYWNjZXNzIHRva2VuICsgcGVyc2lzdGVkIHJlZnJlc2ggdG9rZW4uXHJcbiAqXHJcbiAqIFRoZSBhY2Nlc3MgdG9rZW4gZGVsaWJlcmF0ZWx5IGxpdmVzIG9ubHkgaW4gbWVtb3J5IChpdCBpcyBzaG9ydC1saXZlZCBhbmQgaXNcclxuICogcmUtaXNzdWVkIG9uIHBhZ2UgbG9hZCkuIFRoZSByZWZyZXNoIHRva2VuIGlzIHBlcnNpc3RlZCBzbyBhIGJyb3dzZXIgcmVsb2FkXHJcbiAqIGNhbiByZXN0b3JlIHRoZSBzZXNzaW9uOiBsb2NhbFN0b3JhZ2Ugd2hlbiB0aGUgdXNlciBhc2tlZC"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+      "body": "/**\r\n * Raw authentication calls against the .NET API plus token persistence.\r\n *\r\n * This module has no React dependency so both the auth service and the axios\r\n * interceptor can share the same single-flight refresh logic.\r\n */\r\nimport { apiUrl } from \"/@fs/H:/00_FullStack_Projects/omar store/Tracking System/CodeBase/Client/src/api/config.js\";\r\nimport {\r\n  getRefreshToken,\r\n  saveRefreshToken,\r\n  clearAuthSession,\r\n  setAccessToken,\r\n} from \"/@fs/H:/00_FullStack_Projects/omar store/Tracking System/CodeBase/Client/src/api/authStorage.js\";\r\n\r\nexport class AuthError extends Error {\r\n  constructor(message, { status = 0, code = null, detail = null } = {}) {\r\n    super(message);\r\n    this.name = \"AuthError\";\r\n    this.status = status;\r\n    this.code = code;\r\n    this.detail = detail;\r\n  }\r\n}\r\n\r\n/** Human-readable Arabic copy for the error codes the API actually returns. */\r\nconst ERROR_MESSAGES = {\r\n  \"Auth.InvalidCredentials\": \"البريد الإلكتروني أو كلمة المرور غير صحيحة\",\r\n  \"Auth.AccountLocked\":\r\n    \"الحساب مقفل مؤقتًا بسبب محاولات دخول خاطئة. حاول مرة أخرى بعد قليل.\",\r\n  \"Auth.EmailNotConfirmed\": \"يجب تأكيد البريد الإلكتروني قبل تسجيل الدخول.\",\r\n  \"Auth.UserInactive\": \"هذا الحساب غير مفعّل. تواصل مع المسؤول.\",\r\n  \"Auth.InvalidTwoFactorCode\": \"رمز التحقق غير صحيح.\",\r\n  \"Auth.InvalidRefreshToken\": \"انتهت صلاحية الجلسة. سجّل الدخول من جديد.\",\r\n  \"Auth.RefreshTokenExpired\": \"انتهت صلاحية الجلسة. سجّل الدخول من جديد.\",\r\n};\r\n\r\nconst DEVICE_LABEL =\r\n  typeof navigator !== \"undefined\" ? navigator.userAgent.slice(0, 200) : null;\r\n\r\nasync function readPayload(response) {\r\n  try {\r\n    return await response.json();\r\n  } catch {\r\n    return null;\r\n  }\r\n}\r\n\r\nfunction toAuthError(payload, status) {\r\n  if (status === 429) {\r\n    return new AuthError(\"محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.\", {\r\n      status,\r\n      code: \"RateLimited\",\r\n    });\r\n  }\r\n\r\n  const code = payload?.title ?? payload?.code ?? null;\r\n  const detail = payload?.detail ?? payload?.message ?? null;\r\n\r\n  c"
+    },
+    {
+      "m": "POST",
+      "s": 200,
+      "u": "https://localhost:7081/api/auth/login",
+      "postData": "[redacted]",
+      "body": "{\"requiresTwoFactor\":false,\"tokens\":{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJNZWRSZXBUcmFja2luZ1Byb2plY3RDbGllbnRzIiwiaXNzIjoiTWVkUmVwVHJhY2tpbmdQcm9qZWN0IiwiZXhwIjoxNzk1MDE2NDIyLCJpYXQiOjE3OTUwMTQ2MjIsIm5iZiI6MTc5NTAxNDU5Miwic3ViIjoiYWQ4MDEwMzktMDFhYi00MGE2LTkxZWMtMDhkZjQxOGYwOGQ2IiwiZW1haWwiOiJhZG1pbkBtZWRyZXB0cmFja2luZy5jb20iLCJqdGkiOiJkMDQyM2RmNzRiMTc0NmM4OWY4OTk2MjZlYjg5NGUyMyIsInVuaXF1ZV9uYW1lIjoiYWRtaW4iLCJzZWNzdGFtcCI6IlNWT1lBMkNGQjRGSVlUWUpZTVRJUVQ3SlVUTk5HWDVZIiwicm9sZSI6IlN1cGVyQWRtaW4iLCJwZXJtaXNzaW9uIjpbIkF1ZGl0LlJlYWQiLCJBdXRoLkltcGVyc29uYXRlIiwiRG9jdG9yUmVxdWVzdHMuQ3JlYXRlIiwiRG9jdG9yUmVxdWVzdHMuUmVhZCIsIkZpbGVzLkRlbGV0ZSIsIkZpbGVzLlJlYWQiLCJGaWxlcy5VcGxvYWQiLCJQZXJtaXNzaW9ucy5NYW5hZ2UiLCJQcm9maWxlLlJlYWRPd24iLCJQcm9maWxlLlVwZGF0ZU93biIsIlJvbGVzLkFzc2lnblBlcm1pc3Npb25zIiwiUm9sZXMuQ3JlYXRlIiwiUm9sZXMuRGVsZXRlIiwiUm9sZXMuUmVhZCIsIlJvbGVzLlVwZGF0ZSIsIlVzZXJzLkFjdGl2YXRlIiwiVXNlcnMuQ3JlYXRlIiwiVXNlcnMuRGVsZXRlIiwiVXNlcnMuTG9jayIsIlVzZXJzLk1hbmFnZVJvbGVzIiwiVXNlcnMuUmVhZCIsIlVzZXJzLlJlc2V0UGFzc3dvcmQiLCJVc2Vycy5VcGRhdGUiLCJWaXNpdHMuQ3JlYXRlIiwiVmlzaXRzLlJlYWQiXX0.0KCuPg2ICb9er5j4N9Rv127jieAclBoVfCyL3-mnm4g\",\"refreshToken\":\"iVA0+WkXi0WMkGOm12PuQeJqnynMlzTJ2gdk/s24AN7bBhk9BZQ7MFDnEVgDoO82Yoikh5ZA/m/uakSKat6ZdA==\",\"expiresAtUtc\":\"2026-11-25T15:10:22.7671532+00:00\"}}"
+    },
+    {
+      "m": "GET",
+      "s": 304,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 304,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 304,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+      "body": null
+    },
+    {
+      "m": "POST",
+      "s": 200,
+      "u": "https://localhost:7081/api/auth/refresh",
+      "postData": "[redacted]",
+      "body": "{\"requiresTwoFactor\":false,\"tokens\":{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJNZWRSZXBUcmFja2luZ1Byb2plY3RDbGllbnRzIiwiaXNzIjoiTWVkUmVwVHJhY2tpbmdQcm9qZWN0IiwiZXhwIjoxNzk1MDE2NDI0LCJpYXQiOjE3OTUwMTQ2MjQsIm5iZiI6MTc5NTAxNDU5NCwic3ViIjoiYWQ4MDEwMzktMDFhYi00MGE2LTkxZWMtMDhkZjQxOGYwOGQ2IiwiZW1haWwiOiJhZG1pbkBtZWRyZXB0cmFja2luZy5jb20iLCJqdGkiOiI3ODMxMTE1YzQ4MDE0MzVmYjY5OWZmMDgzMzU2NjQ2ZiIsInVuaXF1ZV9uYW1lIjoiYWRtaW4iLCJzZWNzdGFtcCI6IlNWT1lBMkNGQjRGSVlUWUpZTVRJUVQ3SlVUTk5HWDVZIiwicm9sZSI6IlN1cGVyQWRtaW4iLCJwZXJtaXNzaW9uIjpbIkF1ZGl0LlJlYWQiLCJBdXRoLkltcGVyc29uYXRlIiwiRG9jdG9yUmVxdWVzdHMuQ3JlYXRlIiwiRG9jdG9yUmVxdWVzdHMuUmVhZCIsIkZpbGVzLkRlbGV0ZSIsIkZpbGVzLlJlYWQiLCJGaWxlcy5VcGxvYWQiLCJQZXJtaXNzaW9ucy5NYW5hZ2UiLCJQcm9maWxlLlJlYWRPd24iLCJQcm9maWxlLlVwZGF0ZU93biIsIlJvbGVzLkFzc2lnblBlcm1pc3Npb25zIiwiUm9sZXMuQ3JlYXRlIiwiUm9sZXMuRGVsZXRlIiwiUm9sZXMuUmVhZCIsIlJvbGVzLlVwZGF0ZSIsIlVzZXJzLkFjdGl2YXRlIiwiVXNlcnMuQ3JlYXRlIiwiVXNlcnMuRGVsZXRlIiwiVXNlcnMuTG9jayIsIlVzZXJzLk1hbmFnZVJvbGVzIiwiVXNlcnMuUmVhZCIsIlVzZXJzLlJlc2V0UGFzc3dvcmQiLCJVc2Vycy5VcGRhdGUiLCJWaXNpdHMuQ3JlYXRlIiwiVmlzaXRzLlJlYWQiXX0.rtcAhn1XcRTc4r9_dNi33s3tCF4KsJwiTO7r7woKyk8\",\"refreshToken\":\"jgGexAvxrH3NvxK2WSIe8EUnlfbcb9inz1726r6SwnOCBU7mSAmXHqelykXAsAk16zIcwymgKHGLx4R4nNWb8Q==\",\"expiresAtUtc\":\"2026-11-25T15:10:24.4134286+00:00\"}}"
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+      "body": null
+    },
+    {
+      "m": "GET",
+      "s": 200,
+      "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+      "body": "{\"items\":[{\"id\":\"aaaaaaaa-0000-0000-0000-000000000003\",\"visitType\":5,\"visitTypeLabel\":\"Campaign\",\"visitDate\":\"2026-11-03T12:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-03T00:00:00\",\"nextCallTime\":\"16:05\",\"comment\":null,\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":null,\"longitude\":null,\"locationAccuracyMeters\":null,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":0,\"locationStatusLabel\":\"Base\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[],\"gifts\":[]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000002\",\"visitType\":2,\"visitTypeLabel\":\"Conference\",\"visitDate\":\"2026-11-02T15:00:00\",\"dayPeriod\":2,\"dayPeriodLabel\":\"PM\",\"callType\":2,\"callTypeLabel\":\"Double\",\"nextCallDate\":null,\"nextCallTime\":null,\"comment\":\"Legacy PM double visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\":null,\"doubleMedRep\":null,\"latitude\":30.044500,\"longitude\":31.235800,\"locationAccuracyMeters\":25,\"distanceFromSavedLocationMeters\":null,\"locationStatus\":2,\"locationStatusLabel\":\"Out of Range\",\"isFirstLocationCapture\":false,\"createdAt\":\"2026-11-17T04:01:06.9316701\",\"createdBy\":\"00000000-0000-0000-0000-000000000000\",\"products\":[{\"productId\":\"66666666-6666-6666-6666-666666666666\",\"productName\":\"Atomorelax 100ml Syp\",\"unit\":\"ml\",\"size\":\"100\",\"isSample\":false,\"samples\":0}],\"gifts\":[{\"giftId\":\"bbbbbbbb-0000-0000-0000-000000000003\",\"giftName\":\"Legacy Mug\",\"count\":2}]},{\"id\":\"aaaaaaaa-0000-0000-0000-000000000001\",\"visitType\":1,\"visitTypeLabel\":\"Regular Visit\",\"visitDate\":\"2026-11-01T10:00:00\",\"dayPeriod\":1,\"dayPeriodLabel\":\"AM\",\"callType\":1,\"callTypeLabel\":\"Individual\",\"nextCallDate\":\"2026-11-10T00:00:00\",\"nextCallTime\":\"09:30\",\"comment\":\"Legacy AM visit\",\"contactId\":null,\"contact\":null,\"medRepUserId\":null,\"medRep\":null,\"doubleMedRepUserId\""
+    }
+  ]
+}

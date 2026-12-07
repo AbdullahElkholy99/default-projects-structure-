@@ -1,0 +1,427 @@
+{
+  "runs": {
+    "superadmin": {
+      "key": "superadmin",
+      "role": "SuperAdmin",
+      "steps": [
+        {
+          "name": "login",
+          "url": "http://localhost:5173/login"
+        },
+        {
+          "name": "visits-route",
+          "url": "http://localhost:5173/login",
+          "title": "MedRepTracking",
+          "body": "Bioverse\nEvery visit mapped. Every result measured.\n\nWatch one visit go from plan to verified report.\n\n3 reps live\nAshmoun\nBanha\nClinic\n300 m\n1\n2\n3\n4\n5\n6\nToday's plan ready · 6 stops\n1\nPlan\n2\nTravel\n3\nVerify\n4\nReport\nVisits today\n13 / 16\nPlan compliance 81%\nWelcome back\n\nSign in to your field force dashboard.\n\nEmail\nPassword\nRemember me\nForgot password?\nSign in\n\nSecure access · Location-verified visits"
+        },
+        {
+          "name": "details-route",
+          "url": "http://localhost:5173/login",
+          "body": "Bioverse\nEvery visit mapped. Every result measured.\n\nWatch one visit go from plan to verified report.\n\n3 reps live\nAshmoun\nBanha\nClinic\n300 m\n1\n2\n3\n4\n5\n6\nToday's plan ready · 6 stops\n1\nPlan\n2\nTravel\n3\nVerify\n4\nReport\nVisits today\n13 / 16\nPlan compliance 81%\nWelcome back\n\nSign in to your field force dashboard.\n\nEmail\nPassword\nRemember me\nForgot password?\nSign in\n\nSecure access · Location-verified visits"
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "api": [
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        }
+      ]
+    },
+    "manager": {
+      "key": "manager",
+      "role": "Manager",
+      "steps": [
+        {
+          "name": "login",
+          "url": "http://localhost:5173/dashboard"
+        },
+        {
+          "name": "visits-route",
+          "url": "http://localhost:5173/visits",
+          "title": "MedRepTracking",
+          "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nMy contacts\nVisits\nVisits\nWelcome, manager\nSigned in at 18:13\nM\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nNo visits found\nShowing 0 of 0 visits"
+        },
+        {
+          "name": "details-route",
+          "url": "http://localhost:5173/visits/aaaaaaaa-0000-0000-0000-000000000003",
+          "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nPlan Approvals\nMy contacts\nVisits\nAaaaaaaa 0000 0000 0000 000000000003\nWelcome, manager\nSigned in at 18:13\nM\nForbidden — you do not have access to this visit\nRetry\nBack to Visits"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "pageErrors": [],
+      "api": [
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/login",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/refresh",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+          "body": "{\"items\":[],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":0,\"totalPages\":0,\"hasNextPage\":false}"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/refresh",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 403,
+          "u": "https://localhost:7081/api/visits/aaaaaaaa-0000-0000-0000-000000000003",
+          "body": "{\"type\":\"https://httpstatuses.com/403\",\"title\":\"VisitForbidden\",\"status\":403,\"detail\":\"You do not have access to this visit\"}"
+        }
+      ]
+    },
+    "medrep": {
+      "key": "medrep",
+      "role": "MedRep",
+      "steps": [
+        {
+          "name": "login",
+          "url": "http://localhost:5173/dashboard"
+        },
+        {
+          "name": "visits-route",
+          "url": "http://localhost:5173/visits",
+          "title": "MedRepTracking",
+          "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nWeekly Plan\nMy contacts\nVisits\nVisits\nWelcome, medrep\nSigned in at 18:14\nM\nSearch\nVisit Type\nAll\nRegular Visit\nConference\nGroup Meeting\nOther\nCampaign\nTraining\nMeeting\nTraveling\nHealth Day\nCall Type\nAll\nIndividual\nDouble\nLocation Status\nAll\nBase\nValid\nOut of Range\nApproved by Manager\nDate From\nDate To\nClear Filters\nNo visits found\nShowing 0 of 0 visits"
+        },
+        {
+          "name": "details-route",
+          "url": "http://localhost:5173/visits/aaaaaaaa-0000-0000-0000-000000000003",
+          "body": "Bioverse\nDashboard\nNAVIGATION\nActions\nNew visit\nDoctor requests\nExpenses\nWeekly Plan\nMy contacts\nVisits\nAaaaaaaa 0000 0000 0000 000000000003\nWelcome, medrep\nSigned in at 18:14\nM\nForbidden — you do not have access to this visit\nRetry\nBack to Visits"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "pageErrors": [],
+      "api": [
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/login",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/refresh",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "https://localhost:7081/api/visits?sortBy=visitDate&sortDir=desc&pageNumber=1&pageSize=20",
+          "body": "{\"items\":[],\"pageNumber\":1,\"pageSize\":20,\"totalCount\":0,\"totalPages\":0,\"hasNextPage\":false}"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/refresh",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/axios.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 403,
+          "u": "https://localhost:7081/api/visits/aaaaaaaa-0000-0000-0000-000000000003",
+          "body": "{\"type\":\"https://httpstatuses.com/403\",\"title\":\"VisitForbidden\",\"status\":403,\"detail\":\"You do not have access to this visit\"}"
+        }
+      ]
+    },
+    "hr": {
+      "key": "hr",
+      "role": "HR",
+      "steps": [
+        {
+          "name": "login",
+          "url": "http://localhost:5173/dashboard"
+        },
+        {
+          "name": "visits-route",
+          "url": "http://localhost:5173/forbidden",
+          "title": "MedRepTracking",
+          "body": "403 - Access denied\n\nYou are signed in, but you do not have permission to access this page.\n\nBack to dashboard"
+        },
+        {
+          "name": "details-route",
+          "url": "http://localhost:5173/forbidden",
+          "body": "403 - Access denied\n\nYou are signed in, but you do not have permission to access this page.\n\nBack to dashboard"
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "api": [
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 200,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/login",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/refresh",
+          "body": "[REDACTED_AUTH]"
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authStorage.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/authSession.js",
+          "body": ""
+        },
+        {
+          "m": "GET",
+          "s": 304,
+          "u": "http://localhost:5173/@fs/H:/00_FullStack_Projects/omar%20store/Tracking%20System/CodeBase/Client/src/api/config.js",
+          "body": ""
+        },
+        {
+          "m": "POST",
+          "s": 200,
+          "u": "https://localhost:7081/api/auth/refresh",
+          "body": "[REDACTED_AUTH]"
+        }
+      ]
+    }
+  },
+  "meta": {}
+}

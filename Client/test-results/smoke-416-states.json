@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "shot": "baseline"
+    },
+    {
+      "shot": "loading-capture-attempt"
+    },
+    {
+      "name": "loading",
+      "loadingVisible": false,
+      "note": "captured during delayed /api/visits response"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "api": [],
+  "dom": {
+    "sortableHeaders": [],
+    "pagination": {
+      "buttons": [],
+      "allButtonTexts": [
+        "1\nPlan",
+        "2\nTravel",
+        "3\nVerify",
+        "4\nReport",
+        "",
+        "Sign in"
+      ]
+    },
+    "pageInfoText": []
+  },
+  "fatal": "page.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[aria-label=\"Search visits\"]')\u001b[22m\n",
+  "fatalStack": "page.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[aria-label=\"Search visits\"]')\u001b[22m\n\n    at H:\\00_FullStack_Projects\\omar store\\Tracking System\\CodeBase\\Client\\test-results\\run-smoke-416-states.cjs:81:16"
+}

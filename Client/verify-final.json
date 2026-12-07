@@ -1,0 +1,322 @@
+{
+  "consoleErrors": [
+    "[ref-doctor-requests] Invalid DOM property `%s`. Did you mean `%s`? for htmlFor"
+  ],
+  "pageErrors": [],
+  "pages": {
+    "390": {
+      "screenshot": "verify-newvisit-390.png",
+      "data": {
+        "url": "http://localhost:5173/new-visit",
+        "gridInfo": {
+          "display": "grid",
+          "tracks": 1,
+          "columnGap": "20px",
+          "rowGap": "24px",
+          "width": 238,
+          "children": 12
+        },
+        "firstRow": [
+          {
+            "top": 241,
+            "left": 137,
+            "w": 188,
+            "h": 74
+          },
+          {
+            "top": 339,
+            "left": 137,
+            "w": 188,
+            "h": 74
+          },
+          {
+            "top": 436,
+            "left": 137,
+            "w": 188,
+            "h": 74
+          }
+        ],
+        "activeBtn": {
+          "text": "Individual",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 107, 99)"
+        },
+        "saveBtnInfo": {
+          "color": "rgb(75, 107, 114)",
+          "bg": "rgb(240, 253, 250)",
+          "disabled": true
+        },
+        "truncated": [],
+        "controlFontSize": "15px",
+        "nextCallDateWidth": 188,
+        "tables": [
+          {
+            "wrapW": 188,
+            "overflowX": "auto",
+            "scrollable": true,
+            "cellsVisible": true
+          },
+          {
+            "wrapW": 188,
+            "overflowX": "auto",
+            "scrollable": true,
+            "cellsVisible": true
+          }
+        ],
+        "noHorizontalOverflow": true,
+        "hintInfo": {
+          "display": "flex",
+          "wrap": "wrap",
+          "sameRowAsLabel": true
+        }
+      }
+    },
+    "768": {
+      "screenshot": "verify-newvisit-768.png",
+      "data": {
+        "url": "http://localhost:5173/new-visit",
+        "gridInfo": {
+          "display": "grid",
+          "tracks": 2,
+          "columnGap": "20px",
+          "rowGap": "24px",
+          "width": 600,
+          "children": 12
+        },
+        "firstRow": [
+          {
+            "top": 221,
+            "left": 145,
+            "w": 265,
+            "h": 74
+          },
+          {
+            "top": 221,
+            "left": 430,
+            "w": 265,
+            "h": 74
+          },
+          {
+            "top": 319,
+            "left": 145,
+            "w": 550,
+            "h": 74
+          }
+        ],
+        "activeBtn": {
+          "text": "Individual",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 107, 99)"
+        },
+        "saveBtnInfo": {
+          "color": "rgb(75, 107, 114)",
+          "bg": "rgb(240, 253, 250)",
+          "disabled": true
+        },
+        "truncated": [],
+        "controlFontSize": "15px",
+        "nextCallDateWidth": 263,
+        "tables": [
+          {
+            "wrapW": 550,
+            "overflowX": "auto",
+            "scrollable": false,
+            "cellsVisible": true
+          },
+          {
+            "wrapW": 550,
+            "overflowX": "auto",
+            "scrollable": false,
+            "cellsVisible": true
+          }
+        ],
+        "noHorizontalOverflow": true,
+        "hintInfo": {
+          "display": "flex",
+          "wrap": "wrap",
+          "sameRowAsLabel": true
+        }
+      }
+    },
+    "1024": {
+      "screenshot": "verify-newvisit-1024.png",
+      "data": {
+        "url": "http://localhost:5173/new-visit",
+        "gridInfo": {
+          "display": "grid",
+          "tracks": 12,
+          "columnGap": "20px",
+          "rowGap": "24px",
+          "width": 668,
+          "children": 12
+        },
+        "firstRow": [
+          {
+            "top": 221,
+            "left": 333,
+            "w": 193,
+            "h": 74
+          },
+          {
+            "top": 221,
+            "left": 546,
+            "w": 193,
+            "h": 74
+          },
+          {
+            "top": 221,
+            "left": 758,
+            "w": 193,
+            "h": 74
+          }
+        ],
+        "activeBtn": {
+          "text": "Individual",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 107, 99)"
+        },
+        "saveBtnInfo": {
+          "color": "rgb(75, 107, 114)",
+          "bg": "rgb(240, 253, 250)",
+          "disabled": true
+        },
+        "truncated": [],
+        "controlFontSize": "15px",
+        "nextCallDateWidth": 297,
+        "tables": [
+          {
+            "wrapW": 618,
+            "overflowX": "auto",
+            "scrollable": false,
+            "cellsVisible": true
+          },
+          {
+            "wrapW": 618,
+            "overflowX": "auto",
+            "scrollable": false,
+            "cellsVisible": true
+          }
+        ],
+        "noHorizontalOverflow": true,
+        "hintInfo": {
+          "display": "flex",
+          "wrap": "wrap",
+          "sameRowAsLabel": true
+        }
+      }
+    },
+    "1440": {
+      "screenshot": "verify-newvisit-1440.png",
+      "data": {
+        "url": "http://localhost:5173/new-visit",
+        "gridInfo": {
+          "display": "grid",
+          "tracks": 12,
+          "columnGap": "20px",
+          "rowGap": "24px",
+          "width": 1084,
+          "children": 12
+        },
+        "firstRow": [
+          {
+            "top": 225,
+            "left": 337,
+            "w": 329,
+            "h": 74
+          },
+          {
+            "top": 225,
+            "left": 686,
+            "w": 329,
+            "h": 74
+          },
+          {
+            "top": 225,
+            "left": 1034,
+            "w": 329,
+            "h": 74
+          }
+        ],
+        "activeBtn": {
+          "text": "Individual",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 107, 99)"
+        },
+        "saveBtnInfo": {
+          "color": "rgb(75, 107, 114)",
+          "bg": "rgb(240, 253, 250)",
+          "disabled": true
+        },
+        "truncated": [],
+        "controlFontSize": "15px",
+        "nextCallDateWidth": 329,
+        "tables": [
+          {
+            "wrapW": 1026,
+            "overflowX": "auto",
+            "scrollable": false,
+            "cellsVisible": true
+          },
+          {
+            "wrapW": 1026,
+            "overflowX": "auto",
+            "scrollable": false,
+            "cellsVisible": true
+          }
+        ],
+        "noHorizontalOverflow": true,
+        "hintInfo": {
+          "display": "flex",
+          "wrap": "wrap",
+          "sameRowAsLabel": true
+        }
+      }
+    },
+    "ref_contacts": {
+      "url": "http://localhost:5173/contacts",
+      "screenshot": "verify-ref-contacts-1440.png",
+      "h1": "Contacts"
+    },
+    "ref_dashboard": {
+      "url": "http://localhost:5173/dashboard",
+      "screenshot": "verify-ref-dashboard-1440.png",
+      "h1": "Dashboard"
+    },
+    "ref_doctor-requests": {
+      "url": "http://localhost:5173/doctor-requests",
+      "screenshot": "verify-ref-doctor-requests-1440.png",
+      "h1": "Doctor requests"
+    }
+  },
+  "assertions": {
+    "1440 grid is display:grid": true,
+    "1440 grid has 12 tracks": true,
+    "1440 grid width fills card (>1000px)": true,
+    "1440 column-gap 20px": true,
+    "1440 row-gap 24px": true,
+    "1440 first row: 3 cells share one top": true,
+    "1440 first row: each cell >= 300px wide": true,
+    "active Individual: white text": true,
+    "active Individual: brand background": true,
+    "save button disabled uses muted token": true,
+    "controls keep text-[15px]": true,
+    "1440 no truncated controls": true,
+    "1440 tables fit without scrolling": true,
+    "1440 hint sits inline with its label": true,
+    "1440 no horizontal overflow": true,
+    "1024 grid is display:grid": true,
+    "1024 no truncated controls": true,
+    "1024 no horizontal overflow": true,
+    "768 grid is display:grid": true,
+    "768 no truncated controls": true,
+    "768 no horizontal overflow": true,
+    "390 single column (1 track)": true,
+    "390 no truncated controls": true,
+    "768 next-call date field >= 140px": true,
+    "1024 next-call date field >= 140px": true,
+    "390 next-call date field >= 140px": true,
+    "390 tables scroll instead of clipping": true,
+    "390 no horizontal page overflow": true,
+    "zero console/page errors": false
+  }
+}
